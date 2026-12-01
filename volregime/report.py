@@ -18,6 +18,15 @@ def _signed(x, nd=1):
     return "n/a" if x is None or math.isnan(x) else f"{x:+.{nd}f}"
 
 
+def ordinal(x) -> str:
+    """92 -> '92nd', 83 -> '83rd', 11 -> '11th'."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "n/a"
+    n = int(round(x))
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
 def curve_state(ratio: float) -> str:
     if math.isnan(ratio):
         return "unknown"
@@ -59,7 +68,7 @@ def insights(snap: dict) -> list[str]:
     if above70 >= len(t) * 0.6:
         out.append(f"Stress is broad: {above70} of {len(t)} markets sit above their 70th percentile of the last 3 years.")
     elif spread > 50:
-        out.append(f"Stress is concentrated, not broad: {t.loc[hi, 'name']} is at the {_f(t.loc[hi, 'pct'], 0)}th percentile while {t.loc[lo, 'name']} is only at the {_f(t.loc[lo, 'pct'], 0)}th.")
+        out.append(f"Stress is concentrated, not broad: {t.loc[hi, 'name']} is at the {ordinal(t.loc[hi, 'pct'])} percentile while {t.loc[lo, 'name']} is only at the {ordinal(t.loc[lo, 'pct'])}.")
     else:
         out.append(f"Vol is fairly even across assets - the gap between the most and least stretched market is {_f(spread, 0)} percentile points.")
 
@@ -94,7 +103,7 @@ def insights(snap: dict) -> list[str]:
 
     # 8. Vol of vol
     if not math.isnan(snap["vvix_pct"]) and snap["vvix_pct"] >= 80:
-        out.append(f"VVIX is at the {_f(snap['vvix_pct'], 0)}th percentile ({_f(snap['vvix'])}) - options on the VIX itself are expensive, a sign of hedging demand.")
+        out.append(f"VVIX is at the {ordinal(snap['vvix_pct'])} percentile ({_f(snap['vvix'])}) - options on the VIX itself are expensive, a sign of hedging demand.")
 
     return out
 
