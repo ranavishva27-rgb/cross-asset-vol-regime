@@ -103,6 +103,7 @@ def snapshot(panel: pd.DataFrame, last_obs: dict | None = None) -> dict:
             "level": lvl.iloc[-1], "chg_1w": lvl.iloc[-1] - _ago(lvl, 5),
             "chg_1w_pct": (lvl.iloc[-1] / _ago(lvl, 5) - 1) * 100,
             "pct": p.iloc[-1], "pct_1w": _ago(p, 5),
+            "last_obs": (last_obs or {}).get(k, lvl.index[-1]),
         })
     table = pd.DataFrame(rows).set_index("key")
     table["pct_chg_1w"] = table["pct"] - table["pct_1w"]
