@@ -6,7 +6,7 @@
 
 - Composite vol score is 71/100 (Elevated), -14 points on the week - a regime shift from Stress to Elevated.
 - The VIX curve has flattened to 0.97 (VIX/VIX3M). Not inverted yet, but the usual cushion of contango is gone.
-- Stress is concentrated, not broad: GVZ (Gold) is at the 92th percentile while USD/JPY 1M realised is only at the 8th.
+- Stress is concentrated, not broad: GVZ (Gold) is at the 92nd percentile while USD/JPY 1M realised is only at the 8th.
 - Biggest move: MOVE (US Treasuries) dropped 16 percentile points this week (level 94.4, -6%).
 - Equity vol is running ahead of rates vol (VIX percentile 88 vs MOVE 56) - this looks equity-specific rather than macro.
 - VIX is below S&P 500 realised vol (VRP -9.3 pts) - options are cheap against what the market is actually delivering.
