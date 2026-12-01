@@ -106,6 +106,12 @@ def load_live(start: str = config.HISTORY_START) -> tuple[pd.DataFrame, dict]:
     # Different markets have different holidays: carry the last close forward a few days.
     panel = panel.ffill(limit=5)
     panel = panel[panel["VIX"].notna()] if panel["VIX"].notna().any() else panel
+    # Only use completed sessions: before 21:30 UTC (US close + buffer) today's row is partial.
+    now = pd.Timestamp.now(tz="UTC")
+    if now.hour * 60 + now.minute < 21 * 60 + 30:
+        panel = panel[panel.index < now.tz_localize(None).normalize()]
+    if len(panel):
+        last_obs = {k: min(d, panel.index[-1]) for k, d in last_obs.items()}
     for k, d in last_obs.items():
         sources[k] = f"{sources[k]} (last close {d:%Y-%m-%d})"
     panel.attrs["last_obs"] = last_obs
