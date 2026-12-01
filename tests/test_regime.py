@@ -85,3 +85,66 @@ def test_stale_series_excluded():
     last["MOVE"] = panel.index[-1] - pd.Timedelta(days=20)
     snap = regime.snapshot(panel, last_obs=last)
     assert "MOVE" in snap["excluded"] and "MOVE" not in snap["table"].index
+
+
+def test_live_pipeline_survives_yahoo_block(tmp_path, monkeypatch):
+    """Yahoo blocked, FRED working: run must still finish and drop only Yahoo-only markets."""
+    from volregime import charts
+    demo, _ = data.load_demo(days=1500, seed=5)
+    fred = {"VIXCLS": "VIX", "VXVCLS": "VIX3M", "OVXCLS": "OVX", "GVZCLS": "GVZ",
+            "VXEEMCLS": "VXEEM", "SP500": "SPX", "DEXUSEU": "SPX", "DEXJPUS": "SPX"}
+
+    def blocked(*a, **k):
+        raise RuntimeError("YFRateLimitError")
+
+    monkeypatch.setattr(data, "_fetch_yahoo", lambda t, s: data._empty())
+    monkeypatch.setattr(data, "_fetch_fred", lambda sid, s: demo[fred[sid]].dropna() if sid in fred else data._empty())
+    monkeypatch.setattr(data, "_fetch_stoxx", lambda sym, s: demo["V2TX"].dropna())
+    panel, src = data.load_live()
+    assert isinstance(panel.index, pd.DatetimeIndex)
+    snap = regime.snapshot(panel)
+    assert set(snap["excluded"]) == {"INDIAVIX", "MOVE"}
+    assert src["V2TX"].startswith("STOXX V2TX")
+    charts.make_all(snap, tmp_path, demo=False)
+    assert (tmp_path / "1_regime_card.png").exists()
+
+
+def test_fred_history_spliced_with_newer_yahoo_close(monkeypatch):
+    hist = pd.Series(np.linspace(20, 30, 400), index=pd.bdate_range("2025-01-01", periods=400))
+    newer = pd.Series([34.3], index=[hist.index[-1] + pd.offsets.BDay(1)])
+    monkeypatch.setattr(data, "_fetch_yahoo", lambda t, s: newer)
+    monkeypatch.setattr(data, "_fetch_fred", lambda sid, s: hist)
+    s, label = data.fetch_one("^VXEEM", "VXEEMCLS", "2015-01-01")
+    assert s.index[-1] == newer.index[0] and s.iloc[-1] == 34.3
+    assert len(s) == 401 and "latest from Yahoo" in label
+
+
+def test_stoxx_file_parsing(monkeypatch):
+    import requests
+
+    class R:
+        text = "Date;Symbol;Indexvalue\n27.11.2026;V2TX;22.2891\n30.11.2026;V2TX;20.989\n"
+        def raise_for_status(self):
+            pass
+
+    monkeypatch.setattr(requests, "get", lambda *a, **k: R())
+    s = data._fetch_stoxx("V2TX", "2026-01-01")
+    assert list(s.index.strftime("%Y-%m-%d")) == ["2026-11-27", "2026-11-30"]
+    assert s.iloc[-1] == pytest.approx(20.989)
+
+
+def test_lagged_series_flagged_in_report():
+    panel, _ = data.load_demo(days=1200, seed=3)
+    last = {k: panel.index[-1] for k in panel.columns}
+    last["OVX"] = panel.index[-2]
+    snap = regime.snapshot(panel, last_obs=last)
+    md = report.markdown(snap, {}, demo=True)
+    assert "OVX (Crude oil) †" in md and "Latest available close used" in md
+
+
+def test_excluded_markets_listed_in_report():
+    panel, _ = data.load_demo(days=1200, seed=3)
+    last = {k: panel.index[-1] for k in panel.columns}
+    last["MOVE"] = panel.index[-1] - pd.Timedelta(days=20)
+    snap = regime.snapshot(panel, last_obs=last)
+    assert "Excluded this run (no fresh data): MOVE" in report.markdown(snap, {}, demo=True)
