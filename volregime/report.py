@@ -110,10 +110,18 @@ def markdown(snap: dict, sources: dict, demo: bool) -> str:
     lines += [f"- {s}" for s in insights(snap)]
     lines += ["", "## Dashboard", "", "| Market | Level | 1w chg | 3y percentile | 1w pct chg |", "|---|---:|---:|---:|---:|"]
     for k, r in t.iterrows():
-        lines.append(f"| {r['name']} | {_f(r['level'])} | {_signed(r['chg_1w'])} | {_f(r['pct'], 0)} | {_signed(r['pct_chg_1w'], 0)} |")
+        lag = " †" if "last_obs" in r and r["last_obs"] < snap["asof"] else ""
+        lines.append(f"| {r['name']}{lag} | {_f(r['level'])} | {_signed(r['chg_1w'])} | {_f(r['pct'], 0)} | {_signed(r['pct_chg_1w'], 0)} |")
     lines += ["", f"VIX/VIX3M: {_f(snap['ts_ratio'], 2)} ({curve_state(snap['ts_ratio'])}) · "
-              f"VRP: {_signed(snap['vrp'])} pts · VVIX: {_f(snap['vvix'])}", "",
-              "## Sources", ""]
+              f"VRP: {_signed(snap['vrp'])} pts · VVIX: {_f(snap['vvix'])}"]
+    lag_rows = t[t["last_obs"] < snap["asof"]] if "last_obs" in t else t.iloc[0:0]
+    if len(lag_rows):
+        lines += ["", "† Latest available close used: "
+                  + ", ".join(f"{r['name']} ({r['last_obs']:%d %b})" for _, r in lag_rows.iterrows())]
+    if snap.get("excluded"):
+        lines += ["", f"Excluded this run (no fresh data): {', '.join(snap['excluded'])}. "
+                  f"Weights renormalised over {snap['n_markets']} markets."]
+    lines += ["", "## Sources", ""]
     lines += [f"- {k}: {v}" for k, v in sources.items()]
     lines += ["", TRADEMARKS, "", "_Observations from public data, not investment advice._", ""]
     return "\n".join(lines)
