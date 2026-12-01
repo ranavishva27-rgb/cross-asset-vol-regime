@@ -43,7 +43,7 @@ def _header(fig, title, subtitle):
 
 
 def _footer(fig, demo, extra=""):
-    src = "Data: Cboe, STOXX, NSE, ICE via Yahoo Finance / FRED · end-of-day closes · not investment advice"
+    src = "Data: Cboe, STOXX, NSE, ICE via Yahoo Finance, FRED and STOXX · end-of-day closes · not investment advice"
     lines = [src] + ([extra] if extra else [])
     fig.text(0.07, 0.045, "\n".join(lines), fontsize=7.5, color=TEXT_2, va="bottom", linespacing=1.5)
     fig.text(0.07, 0.022, f"{config.AUTHOR}  ·  {config.GITHUB_HANDLE}", fontsize=7.5, color=TEXT, va="bottom", fontweight="bold")
@@ -115,8 +115,10 @@ def regime_card(snap: dict, path: Path, demo: bool):
     ax.axvline(50, color=GRID, lw=1, zorder=0)
     # left labels (name + level) and right column (1w change)
     trans = ax.get_yaxis_transform()
+    lagged = t[pd.to_datetime(t["last_obs"]) < pd.Timestamp(snap["asof"])]
     for yi, (k, r) in zip(y, t.iterrows()):
-        ax.text(-0.78, yi, r["name"], transform=trans, va="center", fontsize=9.5, color=TEXT)
+        mark = " †" if k in lagged.index else ""
+        ax.text(-0.78, yi, r["name"] + mark, transform=trans, va="center", fontsize=9.5, color=TEXT)
         ax.text(-0.05, yi, _fmt(r["level"]), transform=trans, va="center", ha="right", fontsize=9.5, color=TEXT_2)
         c = r["chg_1w"]
         ax.text(1.24, yi, f"{c:+.1f}", transform=trans, va="center", ha="right", fontsize=9.5, color=TEXT)
@@ -124,6 +126,10 @@ def regime_card(snap: dict, path: Path, demo: bool):
     ax.text(-0.05, len(t) - 0.2, "Level", transform=trans, ha="right", fontsize=8.5, color=TEXT_2, fontweight="bold")
     ax.text(0.0, len(t) - 0.2, "3-year percentile", transform=trans, fontsize=8.5, color=TEXT_2, fontweight="bold")
     ax.text(1.24, len(t) - 0.2, "1w chg", transform=trans, ha="right", fontsize=8.5, color=TEXT_2, fontweight="bold")
+
+    if len(lagged):
+        when = ", ".join(f"{r['name'].split(' (')[0]} {pd.Timestamp(r['last_obs']):%d %b}" for _, r in lagged.iterrows())
+        fig.text(0.07, 0.195, f"† latest available close used: {when}", fontsize=7.5, color=TEXT_2)
 
     # mini stats
     stats = [("VIX / VIX3M", _fmt(snap["ts_ratio"], 2), curve_state(snap["ts_ratio"])),
