@@ -2,7 +2,7 @@
 
 A single score, from 0 to 100, for how stressed global markets are right now, built from implied and realised volatility across equities, rates, commodities and FX.
 
-It refreshes every weekday via GitHub Actions. Each run produces LinkedIn-ready charts and a plain-English summary of what changed.
+It refreshes automatically every weekday evening (22:15 UTC, after the US close) via GitHub Actions, using completed trading sessions only. Each run produces LinkedIn-ready charts and a plain-English summary of what changed.
 
 ![Regime card](output/1_regime_card.png)
 
@@ -62,8 +62,12 @@ pytest -q
 
 ## Data and limitations
 
-- **Free sources only:** Yahoo Finance via `yfinance`, with FRED as a no-key fallback for VIX, VIX3M, OVX, GVZ and VXEEM. Levels are end-of-day closes, not intraday ticks.
-- Yahoo coverage of some indices (notably VSTOXX and MOVE) can be patchy. A missing series is logged and dropped from that run rather than breaking it.
+- **Free sources only:** Yahoo Finance via `yfinance`; VSTOXX from STOXX's official daily history file; FRED as a no-key fallback (VIX, VIX3M, OVX, GVZ, VXEEM, S&P 500, EUR/USD, USD/JPY). Levels are end-of-day closes, not intraday ticks.
+- When FRED supplies the history but lags by a day or two, the latest closes from Yahoo are appended so the reading is current.
+- Partial sessions are never used: a run before 21:30 UTC ignores the current day.
+- A market whose latest close is older than the dashboard date is marked † on the card and in `latest.md` with the date used.
+- Download retries with backoff; a market with no fresh data is excluded, named in `latest.md`, and the weights are renormalised.
+- Spot checks of the 30 Nov 2026 run against Yahoo's published closes matched for VIX, VIX3M, MOVE, India VIX, OVX, GVZ and VVIX.
 - FX implied vol has no free daily index, so FX uses 1-month realised vol as a proxy.
 - Percentile ranks are relative to the last 3 years. After a long calm spell, a modest rise can rank high.
 - Any series that stops updating for more than 7 days is excluded from that run and named in `latest.md`, so old prints never pass as today's data.
