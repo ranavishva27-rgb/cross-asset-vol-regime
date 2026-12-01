@@ -14,7 +14,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch
 
 from . import config
-from .report import curve_state
+from .report import curve_state, ordinal
 
 # --- palette (reference data-viz palette, light mode) -----------------------
 SURFACE = "#ffffff"
@@ -134,7 +134,7 @@ def regime_card(snap: dict, path: Path, demo: bool):
     # mini stats
     stats = [("VIX / VIX3M", _fmt(snap["ts_ratio"], 2), curve_state(snap["ts_ratio"])),
              ("VIX − realised", f"{snap['vrp']:+.1f}" if not math.isnan(snap["vrp"]) else "n/a", "vol pts (VRP)"),
-             ("VVIX", _fmt(snap["vvix"]), f"{_fmt(snap['vvix_pct'], 0)}th pct")]
+             ("VVIX", _fmt(snap["vvix"]), f"{ordinal(snap['vvix_pct'])} pct")]
     for i, (lab, val, sub) in enumerate(stats):
         x = 0.07 + i * 0.30
         fig.text(x, 0.165, lab, fontsize=8.5, color=TEXT_2)
@@ -164,7 +164,7 @@ def composite_history(snap: dict, path: Path, demo: bool, years: int = 3):
     ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     ax.set_xlim(comp.index[0], comp.index[-1])
     pct3 = snap["score_pct_3y"]
-    fig.text(0.07, 0.875, f"Today's score sits at the {pct3:.0f}th percentile of its own 3-year history.",
+    fig.text(0.07, 0.875, f"Today's score sits at the {ordinal(pct3)} percentile of its own 3-year history.",
              fontsize=10, color=TEXT)
     _footer(fig, demo)
     _save(fig, path)
