@@ -1,14 +1,14 @@
-Cross-asset volatility check - week ending 01 Dec 2026
+Cross-asset volatility check - data as of 30 Nov 2026 close
 
-My composite vol score: 67/100 -> Elevated (data to 01 Dec close, 8 markets).
+My composite vol score: 70/100 -> Elevated (data to 30 Nov close, 8 markets).
 
 What stood out:
-• The VIX curve is in normal contango (VIX/VIX3M 0.94).
+• The VIX curve has flattened to 0.97 (VIX/VIX3M). Not inverted yet, but the usual cushion of contango is gone.
 • Stress is concentrated, not broad: EM equity vol (EEM) is at the 94th percentile while USD/JPY 1M realised is only at the 8th.
-• Biggest move: MOVE (US Treasuries) dropped 11 percentile points this week (level 94.4, -5%).
-• VIX is below S&P 500 realised vol (VRP -9.9 pts) - options are cheap against what the market is actually delivering.
+• Biggest move: MOVE (US Treasuries) dropped 16 percentile points this week (level 94.4, -6%).
+• Equity vol is running ahead of rates vol (VIX percentile 88 vs MOVE 56) - this looks equity-specific rather than macro.
 
-The score blends 3-year percentile ranks of implied vol across US, European, Indian and EM equities, Treasuries, oil, gold and FX, with an extra penalty when the VIX curve inverts.
+The score blends 3-year percentile ranks of volatility across US equities, Indian equities, EM equities, Treasuries, commodities (oil, gold) and FX, with an extra penalty when the VIX curve inverts.
 
 Code and method are open on GitHub (link in comments). Happy to hear how others read the vol picture this week.
 
