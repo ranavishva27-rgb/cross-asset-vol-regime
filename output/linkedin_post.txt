@@ -1,14 +1,12 @@
-[DEMO - SIMULATED DATA, DO NOT POST]
+Cross-asset volatility check - week ending 01 Dec 2026
 
-Cross-asset volatility check - week ending 30 Nov 2026
-
-My composite vol score: 90/100 -> Stress (data to 30 Nov close, 9 markets).
+My composite vol score: 67/100 -> Elevated (data to 01 Dec close, 8 markets).
 
 What stood out:
-• The VIX curve is inverted (VIX/VIX3M 1.01): near-term protection costs more than 3-month - the market is pricing stress now, not later.
-• Stress is broad: 8 of 9 markets sit above their 70th percentile of the last 3 years.
-• Biggest move: India VIX (Nifty) jumped 42 percentile points this week (level 17.3, +22%).
-• Options look rich: VIX sits 6.7 pts above 1M realised vol - the market is paying up for protection.
+• The VIX curve is in normal contango (VIX/VIX3M 0.94).
+• Stress is concentrated, not broad: EM equity vol (EEM) is at the 94th percentile while USD/JPY 1M realised is only at the 8th.
+• Biggest move: MOVE (US Treasuries) dropped 11 percentile points this week (level 94.4, -5%).
+• VIX is below S&P 500 realised vol (VRP -9.9 pts) - options are cheap against what the market is actually delivering.
 
 The score blends 3-year percentile ranks of implied vol across US, European, Indian and EM equities, Treasuries, oil, gold and FX, with an extra penalty when the VIX curve inverts.
 
