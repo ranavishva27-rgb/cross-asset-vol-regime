@@ -14,8 +14,8 @@ SERIES = [
     {"key": "MOVE",     "name": "MOVE (US Treasuries)", "group": "Rates",         "yahoo": "^MOVE",     "fred": None,      "weight": 0.16, "kind": "implied"},
     {"key": "OVX",      "name": "OVX (Crude oil)",      "group": "Commodities",   "yahoo": "^OVX",      "fred": "OVXCLS",  "weight": 0.10, "kind": "implied"},
     {"key": "GVZ",      "name": "GVZ (Gold)",           "group": "Commodities",   "yahoo": "^GVZ",      "fred": "GVZCLS",  "weight": 0.06, "kind": "implied"},
-    {"key": "EURUSD_RV","name": "EUR/USD 1M realised",  "group": "FX",            "yahoo": "EURUSD=X",  "fred": None,      "weight": 0.09, "kind": "realised"},
-    {"key": "USDJPY_RV","name": "USD/JPY 1M realised",  "group": "FX",            "yahoo": "JPY=X",     "fred": None,      "weight": 0.09, "kind": "realised"},
+    {"key": "EURUSD_RV","name": "EUR/USD 1M realised",  "group": "FX",            "yahoo": "EURUSD=X",  "fred": "DEXUSEU",       "weight": 0.09, "kind": "realised"},
+    {"key": "USDJPY_RV","name": "USD/JPY 1M realised",  "group": "FX",            "yahoo": "JPY=X",     "fred": "DEXJPUS",       "weight": 0.09, "kind": "realised"},
 ]
 
 # Supporting series used for term structure, vol-of-vol and the variance risk premium.
