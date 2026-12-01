@@ -125,9 +125,14 @@ TRADEMARKS = ("VIX®, VVIX®, OVX® and GVZ® are trademarks of Cboe Exchange, I
 
 def linkedin_post(snap: dict, demo: bool) -> str:
     ins = insights(snap)
-    week = f"{snap['asof']:%d %b %Y}"
+    asof = f"{snap['asof']:%d %b %Y}"
+    groups = list(dict.fromkeys(snap["table"]["group"]))
+    labels = {"US equity": "US equities", "EU equity": "European equities", "India equity": "Indian equities",
+              "EM equity": "EM equities", "Rates": "Treasuries", "Commodities": "commodities (oil, gold)", "FX": "FX"}
+    covered = [labels.get(g, g) for g in groups]
+    covered_txt = ", ".join(covered[:-1]) + " and " + covered[-1] if len(covered) > 1 else covered[0]
     body = [
-        f"Cross-asset volatility check - week ending {week}",
+        f"Cross-asset volatility check - data as of {asof} close",
         "",
         f"My composite vol score: {_f(snap['score'], 0)}/100 -> {snap['regime']} "
         f"(data to {snap['asof']:%d %b} close, {snap['n_markets']} markets).",
@@ -137,8 +142,8 @@ def linkedin_post(snap: dict, demo: bool) -> str:
     body += [f"• {s}" for s in ins[1:5]]
     body += [
         "",
-        "The score blends 3-year percentile ranks of implied vol across US, European, Indian and EM equities, "
-        "Treasuries, oil, gold and FX, with an extra penalty when the VIX curve inverts.",
+        f"The score blends 3-year percentile ranks of volatility across {covered_txt}, "
+        "with an extra penalty when the VIX curve inverts.",
         "",
         "Code and method are open on GitHub (link in comments). Happy to hear how others read the vol picture this week.",
         "",
