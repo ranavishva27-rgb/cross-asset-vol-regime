@@ -58,22 +58,49 @@ def _fetch_fred(series_id: str, start: str) -> pd.Series:
     return out
 
 
-def fetch_one(yahoo: str | None, fred: str | None, start: str) -> tuple[pd.Series, str]:
-    """Try Yahoo first, then FRED. Returns (series, source_label)."""
+def _fetch_stoxx(symbol: str, start: str) -> pd.Series:
+    """Official STOXX daily history file (free, no key), e.g. VSTOXX = V2TX."""
+    import requests
+
+    url = f"https://www.stoxx.com/document/Indices/Current/HistoricalData/h_{symbol.lower()}.txt"
+    r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0 (vol-regime research bot)"})
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text), sep=";")
+    df.columns = [c.strip().lower() for c in df.columns]
+    df["date"] = pd.to_datetime(df["date"], format="%d.%m.%Y", errors="coerce")
+    df["indexvalue"] = pd.to_numeric(df["indexvalue"], errors="coerce")
+    out = df.dropna(subset=["date", "indexvalue"]).set_index("date")["indexvalue"].sort_index()
+    out.index = pd.DatetimeIndex(out.index)
+    return out[out.index >= pd.Timestamp(start)]
+
+
+def fetch_one(yahoo: str | None, fred: str | None, start: str,
+              stoxx: str | None = None) -> tuple[pd.Series, str]:
+    """Yahoo first; if Yahoo lacks history, use STOXX/FRED and append any newer Yahoo closes.
+
+    Returns (series, source_label)."""
+    y = _empty()
     if yahoo:
         try:
-            s = _fetch_yahoo(yahoo, start)
-            if len(s) > config.MIN_PERIODS:
-                return s, f"Yahoo {yahoo}"
+            y = _fetch_yahoo(yahoo, start)
+            if len(y) > config.MIN_PERIODS:
+                return y, f"Yahoo {yahoo}"
         except Exception as e:  # network / ticker issues are expected now and then
             log.warning("Yahoo %s failed: %s", yahoo, e)
-    if fred:
+    for name, fn, ident in (("STOXX", _fetch_stoxx, stoxx), ("FRED", _fetch_fred, fred)):
+        if not ident:
+            continue
         try:
-            s = _fetch_fred(fred, start)
-            if len(s) > config.MIN_PERIODS:
-                return s, f"FRED {fred}"
+            s = fn(ident, start)
         except Exception as e:
-            log.warning("FRED %s failed: %s", fred, e)
+            log.warning("%s %s failed: %s", name, ident, e)
+            continue
+        if len(s) > config.MIN_PERIODS:
+            label = f"{name} {ident}"
+            if len(y) and y.index[-1] > s.index[-1]:  # FRED lags a day or two; splice Yahoo's latest closes
+                s = pd.concat([s, y[y.index > s.index[-1]]])
+                label += f" + latest from Yahoo {yahoo}"
+            return s, label
     return _empty(), "unavailable"
 
 
@@ -87,7 +114,7 @@ def load_live(start: str = config.HISTORY_START) -> tuple[pd.DataFrame, dict]:
     """Download every series. Returns (panel of daily levels, {key: source})."""
     cols, sources, last_obs = {}, {}, {}
     for s in config.SERIES:
-        raw, src = fetch_one(s["yahoo"], s["fred"], start)
+        raw, src = fetch_one(s["yahoo"], s["fred"], start, s.get("stoxx"))
         if not raw.empty:
             last_obs[s["key"]] = raw.index[-1]
         if s["kind"] == "realised" and not raw.empty:
