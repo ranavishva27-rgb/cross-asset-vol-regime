@@ -148,3 +148,9 @@ def test_excluded_markets_listed_in_report():
     last["MOVE"] = panel.index[-1] - pd.Timedelta(days=20)
     snap = regime.snapshot(panel, last_obs=last)
     assert "Excluded this run (no fresh data): MOVE" in report.markdown(snap, {}, demo=True)
+
+
+@pytest.mark.parametrize("x,out", [(1, "1st"), (2, "2nd"), (3, "3rd"), (11, "11th"), (12, "12th"),
+                                   (13, "13th"), (21, "21st"), (83, "83rd"), (92, "92nd"), (100, "100th")])
+def test_ordinal(x, out):
+    assert report.ordinal(x) == out
