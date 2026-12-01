@@ -5,10 +5,11 @@ Everything tunable lives here so the methodology is easy to read and change.
 
 # Each series: key, display name, asset-class group, data sources (tried in order),
 # composite weight, and kind ("implied" = an implied-vol index, "realised" = computed
-# from spot prices).  A FRED id is a no-key fallback for the US Cboe indices.
+# from spot prices).  A FRED id is a no-key fallback for the US Cboe indices; "stoxx" is the
+# index symbol in STOXX's official free history files (VSTOXX is no longer on Yahoo).
 SERIES = [
     {"key": "VIX",      "name": "VIX (S&P 500)",        "group": "US equity",     "yahoo": "^VIX",      "fred": "VIXCLS",  "weight": 0.22, "kind": "implied"},
-    {"key": "V2TX",     "name": "VSTOXX (Euro Stoxx)",  "group": "EU equity",     "yahoo": "^V2TX",     "fred": None,      "weight": 0.10, "kind": "implied"},
+    {"key": "V2TX",     "name": "VSTOXX (Euro Stoxx)",  "group": "EU equity",     "yahoo": None, "stoxx": "V2TX", "fred": None, "weight": 0.10, "kind": "implied"},
     {"key": "INDIAVIX", "name": "India VIX (Nifty)",    "group": "India equity",  "yahoo": "^INDIAVIX", "fred": None,      "weight": 0.10, "kind": "implied"},
     {"key": "VXEEM",    "name": "EM equity vol (EEM)",  "group": "EM equity",     "yahoo": "^VXEEM",    "fred": "VXEEMCLS","weight": 0.08, "kind": "implied"},
     {"key": "MOVE",     "name": "MOVE (US Treasuries)", "group": "Rates",         "yahoo": "^MOVE",     "fred": None,      "weight": 0.16, "kind": "implied"},
