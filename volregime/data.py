@@ -16,17 +16,31 @@ from . import config
 log = logging.getLogger(__name__)
 
 
-def _fetch_yahoo(ticker: str, start: str) -> pd.Series:
+def _empty() -> pd.Series:
+    return pd.Series(dtype=float, index=pd.DatetimeIndex([]))
+
+
+def _fetch_yahoo(ticker: str, start: str, tries: int = 3) -> pd.Series:
+    """One ticker from Yahoo, with backoff - Yahoo rate-limits cloud servers fairly often."""
+    import time
+
     import yfinance as yf
 
-    df = yf.download(ticker, start=start, progress=False, auto_adjust=False, threads=False)
-    if df is None or df.empty:
-        return pd.Series(dtype=float)
-    close = df["Close"]
-    if isinstance(close, pd.DataFrame):  # newer yfinance returns a column per ticker
-        close = close.iloc[:, 0]
-    close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
-    return close.astype(float).dropna()
+    for attempt in range(tries):
+        try:
+            df = yf.download(ticker, start=start, progress=False, auto_adjust=False, threads=False)
+            if df is not None and not df.empty:
+                close = df["Close"]
+                if isinstance(close, pd.DataFrame):  # newer yfinance returns a column per ticker
+                    close = close.iloc[:, 0]
+                close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+                close = close.astype(float).dropna()
+                if not close.empty:
+                    return close
+        except Exception as e:
+            log.warning("Yahoo %s attempt %d: %s", ticker, attempt + 1, e)
+        time.sleep(3 * (attempt + 1))
+    return _empty()
 
 
 def _fetch_fred(series_id: str, start: str) -> pd.Series:
@@ -39,7 +53,9 @@ def _fetch_fred(series_id: str, start: str) -> pd.Series:
     df.columns = ["date", "value"]
     df["date"] = pd.to_datetime(df["date"])
     df["value"] = pd.to_numeric(df["value"], errors="coerce")  # FRED uses "." for gaps
-    return df.set_index("date")["value"].dropna()
+    out = df.set_index("date")["value"].dropna()
+    out.index = pd.DatetimeIndex(out.index)
+    return out
 
 
 def fetch_one(yahoo: str | None, fred: str | None, start: str) -> tuple[pd.Series, str]:
@@ -58,7 +74,7 @@ def fetch_one(yahoo: str | None, fred: str | None, start: str) -> tuple[pd.Serie
                 return s, f"FRED {fred}"
         except Exception as e:
             log.warning("FRED %s failed: %s", fred, e)
-    return pd.Series(dtype=float), "unavailable"
+    return _empty(), "unavailable"
 
 
 def realised_vol(prices: pd.Series, window: int = config.REALISED_WINDOW) -> pd.Series:
@@ -84,7 +100,9 @@ def load_live(start: str = config.HISTORY_START) -> tuple[pd.DataFrame, dict]:
             last_obs[key] = raw.index[-1]
         cols[key] = raw
         sources[key] = src
-    panel = pd.DataFrame(cols).sort_index()
+    panel = pd.DataFrame(cols)
+    panel.index = pd.DatetimeIndex(pd.to_datetime(panel.index))
+    panel = panel.sort_index()
     # Different markets have different holidays: carry the last close forward a few days.
     panel = panel.ffill(limit=5)
     panel = panel[panel["VIX"].notna()] if panel["VIX"].notna().any() else panel
