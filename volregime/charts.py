@@ -71,7 +71,7 @@ def _fmt(x, nd=1):
 # ---------------------------------------------------------------------------
 def regime_card(snap: dict, path: Path, demo: bool):
     fig = plt.figure(figsize=(W, H))
-    _header(fig, "Cross-Asset Volatility Regime", f"Week ending {snap['asof']:%d %b %Y}")
+    _header(fig, "Cross-Asset Volatility Regime", f"Data as of {snap['asof']:%d %b %Y} close")
 
     # hero number + regime pill
     score, regime = snap["score"], snap["regime"]
