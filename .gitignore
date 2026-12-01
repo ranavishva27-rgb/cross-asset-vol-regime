@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+# raw vendor levels stay local; only derived scores are published
+output/data/levels.csv
