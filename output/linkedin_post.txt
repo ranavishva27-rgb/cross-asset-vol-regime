@@ -1,12 +1,12 @@
-Cross-asset volatility check - data as of 01 Dec 2026 close
+Cross-asset volatility check - data as of 03 Dec 2026 close
 
-My composite vol score: 62/100 -> Elevated (data to 01 Dec close, 9 markets).
+My composite vol score: 60/100 -> Elevated (data to 03 Dec close, 9 markets).
 
 What stood out:
-• The VIX curve is in normal contango (VIX/VIX3M 0.93).
-• Stress is concentrated, not broad: GVZ (Gold) is at the 90th percentile while USD/JPY 1M realised is only at the 8th.
-• Biggest move: VSTOXX (Euro Stoxx) dropped 34 percentile points this week (level 18.2, -28%).
-• VIX is below S&P 500 realised vol (VRP -12.2 pts) - options are cheap against what the market is actually delivering.
+• The VIX curve is in normal contango (VIX/VIX3M 0.91).
+• Stress is concentrated, not broad: GVZ (Gold) is at the 89th percentile while USD/JPY 1M realised is only at the 10th.
+• Biggest move: VSTOXX (Euro Stoxx) dropped 48 percentile points this week (level 17.2, -28%).
+• VIX is below S&P 500 realised vol (VRP -12.3 pts) - options are cheap against what the market is actually delivering.
 
 The score blends 3-year percentile ranks of volatility across US equities, European equities, Indian equities, EM equities, Treasuries, commodities (oil, gold) and FX, with an extra penalty when the VIX curve inverts.
 
