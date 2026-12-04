@@ -1,12 +1,12 @@
 # Cross-Asset Volatility Regime - 03 Dec 2026
 
-**Composite score:** 60/100 - **Elevated** (1w ago 82, 1m ago 56)
+**Composite score:** 59/100 - **Elevated** (1w ago 82, 1m ago 56)
 
 ## What the data says
 
-- Composite vol score is 60/100 (Elevated), -22 points on the week - a regime shift from Stress to Elevated.
+- Composite vol score is 59/100 (Elevated), -23 points on the week - a regime shift from Stress to Elevated.
 - The VIX curve is in normal contango (VIX/VIX3M 0.91).
-- Stress is concentrated, not broad: GVZ (Gold) is at the 89th percentile while USD/JPY 1M realised is only at the 10th.
+- Stress is concentrated, not broad: GVZ (Gold) is at the 90th percentile while USD/JPY 1M realised is only at the 11th.
 - Biggest move: VSTOXX (Euro Stoxx) dropped 48 percentile points this week (level 17.2, -28%).
 - VIX is below S&P 500 realised vol (VRP -12.3 pts) - options are cheap against what the market is actually delivering.
 
@@ -14,29 +14,27 @@
 
 | Market | Level | 1w chg | 3y percentile | 1w pct chg |
 |---|---:|---:|---:|---:|
-| GVZ (Gold) † | 28.3 | -7.6 | 89 | -8 |
-| EM equity vol (EEM) † | 30.9 | -8.9 | 86 | -12 |
-| India VIX (Nifty) † | 16.1 | -0.7 | 78 | -5 |
+| GVZ (Gold) | 29.2 | -6.7 | 90 | -7 |
+| EM equity vol (EEM) | 29.0 | -10.8 | 83 | -15 |
+| India VIX (Nifty) | 15.3 | -1.5 | 71 | -12 |
 | VIX (S&P 500) | 18.5 | -8.3 | 70 | -25 |
-| OVX (Crude oil) † | 42.9 | -5.2 | 64 | -9 |
+| OVX (Crude oil) | 41.8 | -6.3 | 62 | -11 |
 | MOVE (US Treasuries) | 92.7 | -4.8 | 52 | -11 |
 | EUR/USD 1M realised | 5.6 | -0.3 | 48 | -4 |
 | VSTOXX (Euro Stoxx) | 17.2 | -6.8 | 45 | -48 |
-| USD/JPY 1M realised | 5.0 | +0.4 | 10 | +2 |
+| USD/JPY 1M realised | 5.0 | +0.4 | 11 | +3 |
 
 VIX/VIX3M: 0.91 (contango) · VRP: -12.3 pts · VVIX: 88.2
-
-† Latest available close used: GVZ (Gold) (02 Dec), EM equity vol (EEM) (02 Dec), India VIX (Nifty) (02 Dec), OVX (Crude oil) (02 Dec)
 
 ## Sources
 
 - VIX: Yahoo ^VIX (last close 2026-12-03)
 - V2TX: STOXX V2TX (last close 2026-12-03)
-- INDIAVIX: Yahoo ^INDIAVIX (last close 2026-12-02)
-- VXEEM: FRED VXEEMCLS (last close 2026-12-02)
+- INDIAVIX: Yahoo ^INDIAVIX (last close 2026-12-03)
+- VXEEM: FRED VXEEMCLS + latest from Yahoo ^VXEEM (last close 2026-12-03)
 - MOVE: Yahoo ^MOVE (last close 2026-12-03)
-- OVX: Yahoo ^OVX (last close 2026-12-02)
-- GVZ: Yahoo ^GVZ (last close 2026-12-02)
+- OVX: Yahoo ^OVX (last close 2026-12-03)
+- GVZ: Yahoo ^GVZ (last close 2026-12-03)
 - EURUSD_RV: Yahoo EURUSD=X (last close 2026-12-03)
 - USDJPY_RV: Yahoo JPY=X (last close 2026-12-03)
 - VIX9D: Yahoo ^VIX9D (last close 2026-12-03)
