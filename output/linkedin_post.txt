@@ -1,12 +1,12 @@
-Cross-asset volatility check - data as of 14 Dec 2026 close
+Cross-asset volatility check - data as of 15 Dec 2026 close
 
-My composite vol score: 68/100 -> Elevated (data to 14 Dec close, 9 markets).
+My composite vol score: 70/100 -> Elevated (data to 15 Dec close, 9 markets).
 
 What stood out:
 • The VIX curve has flattened to 0.98 (VIX/VIX3M). Not inverted yet, but the usual cushion of contango is gone.
 • Stress is concentrated, not broad: VIX (S&P 500) is at the 93rd percentile while USD/JPY 1M realised is only at the 5th.
-• Biggest move: EUR/USD 1M realised jumped 8 percentile points this week (level 5.8, +6%).
-• Equity vol is running ahead of rates vol (VIX percentile 93 vs MOVE 51) - this looks equity-specific rather than macro.
+• Biggest move: VSTOXX (Euro Stoxx) jumped 11 percentile points this week (level 20.0, +6%).
+• Equity vol is running ahead of rates vol (VIX percentile 93 vs MOVE 52) - this looks equity-specific rather than macro.
 
 The score blends 3-year percentile ranks of volatility across US equities, European equities, Indian equities, EM equities, Treasuries, commodities (oil, gold) and FX, with an extra penalty when the VIX curve inverts.
 
