@@ -1,14 +1,14 @@
-Cross-asset volatility check - data as of 17 Dec 2026 close
+Cross-asset volatility check - data as of 18 Dec 2026 close
 
-My composite vol score: 61/100 -> Elevated (data to 17 Dec close, 9 markets).
+My composite vol score: 50/100 -> Normal (data to 18 Dec close, 8 markets).
 
 What stood out:
-• The VIX curve is in normal contango (VIX/VIX3M 0.93).
-• Stress is concentrated, not broad: GVZ (Gold) is at the 85th percentile while USD/JPY 1M realised is only at the 4th.
-• Biggest move: EUR/USD 1M realised jumped 31 percentile points this week (level 6.5, +35%).
-• Equity vol is running ahead of rates vol (VIX percentile 81 vs MOVE 43) - this looks equity-specific rather than macro.
+• The VIX curve is in normal contango (VIX/VIX3M 0.86).
+• Stress is concentrated, not broad: GVZ (Gold) is at the 84th percentile while USD/JPY 1M realised is only at the 7th.
+• Biggest move: VSTOXX (Euro Stoxx) dropped 39 percentile points this week (level 16.6, -14%).
+• VIX is below S&P 500 realised vol (VRP -11.9 pts) - options are cheap against what the market is actually delivering.
 
-The score blends 3-year percentile ranks of volatility across US equities, European equities, Indian equities, EM equities, Treasuries, commodities (oil, gold) and FX, with an extra penalty when the VIX curve inverts.
+The score blends 3-year percentile ranks of volatility across US equities, European equities, Indian equities, Treasuries, commodities (oil, gold) and FX, with an extra penalty when the VIX curve inverts.
 
 Code and method are open on GitHub (link in comments). Happy to hear how others read the vol picture this week.
 
