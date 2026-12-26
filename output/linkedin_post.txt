@@ -1,6 +1,6 @@
 Cross-asset volatility check - data as of 24 Dec 2026 close
 
-My composite vol score: 37/100 -> Normal (data to 24 Dec close, 9 markets).
+My composite vol score: 36/100 -> Normal (data to 24 Dec close, 9 markets).
 
 What stood out:
 • The VIX curve is in normal contango (VIX/VIX3M 0.79).
